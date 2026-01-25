@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Star shape -->
+  <polygon
+    points="50,5 61,35 95,35 68,57 79,90 50,70 21,90 32,57 5,35 39,35"
+    fill="#7ba4bd"
+  />
+  <!-- CK initials -->
+  <text
+    x="50"
+    y="58"
+    font-family="Georgia, serif"
+    font-size="24"
+    font-weight="bold"
+    fill="#ffffff"
+    text-anchor="middle"
+  >CK</text>
+</svg>

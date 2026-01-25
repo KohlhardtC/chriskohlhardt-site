@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="About Chris Kohlhardt - former tech CEO, philanthropist, impact investor, and maker based in Truckee and San Francisco.">
+
+  <title>About | Chris Kohlhardt</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="../favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../images/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon.png">
+
+  <!-- Google Fonts: Lora -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header__inner">
+      <a href="/" class="header__logo">Chris Kohlhardt</a>
+
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+      </button>
+
+      <nav class="nav" id="main-nav">
+        <a href="/" class="nav__link">Home</a>
+        <a href="/philanthropy/" class="nav__link">Philanthropy</a>
+        <a href="/projects/" class="nav__link">Projects</a>
+        <a href="/about/" class="nav__link nav__link--active">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- About Content -->
+  <section class="section section--white">
+    <div class="container">
+      <div class="about-layout">
+        <div class="about-layout__image">
+          <img src="../images/CKIndoors2026.jpeg" alt="Chris Kohlhardt" class="about-photo">
+        </div>
+
+        <div class="about-layout__content">
+          <h1>About Chris</h1>
+
+          <p>
+            I've been lucky in life. I earned a Computer Science degree from San Francisco
+            State University and went on to co-found Gliffy, a software company where
+            I served as CEO until 2016 and then as Chairman of the Board until we
+            sold the company in 2018.
+          </p>
+
+          <p>
+            These days, I split my time between San Francisco and Truckee, California,
+            focusing on philanthropy, impact investing, and the occasional engineering
+            project. My work centers on supporting organizations and companies who are
+            leading the charge on reducing climate related emissions. Our primary focus
+            areas have been on building electrification and solving the current wildfire
+            crisis, itself a major source of CO2 emissions.
+          </p>
+
+          <p>
+            When I'm not working on these pursuits, you'll find me mountain biking
+            in the Bay Area and Sierra Nevada, or skiing and snowboarding in Tahoe. I share my home with my partner
+            <a href="https://www.thisismimi.com" target="_blank" rel="noopener">Mimi Pajo</a>,
+            a yoga instructor, and our dog Elsie.
+          </p>
+
+          <h2 class="mt-xl">Get in Touch</h2>
+
+          <p>
+            I'm always interested in connecting with others working on climate, conservation,
+            or community resilience.
+          </p>
+
+          <div class="contact-links">
+            <a href="mailto:chrisk@vidog.com" class="btn btn--primary">Email Me</a>
+            <a href="https://www.linkedin.com/in/chriskohlhardt/" target="_blank" rel="noopener" class="btn btn--secondary">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <span class="footer__logo">Chris Kohlhardt</span>
+          <p class="footer__tagline">
+            Advocate for forest conservation, climate action, and community support
+            in Truckee and San Francisco.
+          </p>
+        </div>
+
+        <div class="footer__nav">
+          <div class="footer__nav-group">
+            <h4>Pages</h4>
+            <ul>
+              <li><a href="/">Home</a></li>
+              <li><a href="/philanthropy/">Philanthropy</a></li>
+              <li><a href="/projects/">Projects</a></li>
+              <li><a href="/about/">About</a></li>
+            </ul>
+          </div>
+
+          <div class="footer__nav-group">
+            <h4>Connect</h4>
+            <ul>
+              <li><a href="https://www.linkedin.com/in/chriskohlhardt/" target="_blank" rel="noopener">LinkedIn</a></li>
+              <li><a href="https://www.strava.com/athletes/chrisk" target="_blank" rel="noopener">Strava</a></li>
+              <li><a href="mailto:chrisk@vidog.com">Email</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>&copy; 2025 Chris Kohlhardt. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Navigation Script -->
+  <script>
+    const navToggle = document.querySelector('.nav-toggle');
+    const nav = document.querySelector('.nav');
+
+    navToggle.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('nav--open');
+      navToggle.setAttribute('aria-expanded', isOpen);
+    });
+  </script>
+
+</body>
+</html>
