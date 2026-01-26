@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Small Double Sided PCB Traces on the Nomad CNC - A guide to milling prototype PCBs at home.">
+
+  <title>Small Double Sided PCB Traces on Nomad CNC | Chris Kohlhardt</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon.png">
+
+  <!-- Google Fonts: Lora -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header__inner">
+      <a href="/" class="header__logo">Chris Kohlhardt</a>
+
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+      </button>
+
+      <nav class="nav" id="main-nav">
+        <a href="/" class="nav__link">Home</a>
+        <a href="/philanthropy/" class="nav__link">Philanthropy</a>
+        <a href="/projects/" class="nav__link nav__link--active">Projects</a>
+        <a href="/about/" class="nav__link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="container">
+      <h1>Small Double Sided PCB Traces on Nomad CNC</h1>
+      <p class="page-header__subtitle">
+        A guide to milling prototype PCBs at home using the Carbide 3D Nomad.
+      </p>
+    </div>
+  </section>
+
+  <!-- Hero Image -->
+  <section class="section section--white" style="padding-top: 0;">
+    <div class="container">
+      <img src="../images/projects/pcb/pcb-hero.jpeg" alt="PCB being milled on Nomad CNC" style="width: 100%; border-radius: 8px; margin-bottom: var(--space-lg);">
+    </div>
+  </section>
+
+  <!-- Content -->
+  <section class="section section--white" style="padding-top: 0;">
+    <div class="container container--narrow">
+      <p><em>April 2021</em></p>
+
+      <p>
+        This project details the process of creating prototype PCBs using a home CNC machine. Mastering this skill requires significant time investment—approximately 3-4 weeks of focused effort—though subsequent projects become faster once proficiency is achieved.
+      </p>
+
+      <h2>The Workflow</h2>
+      <p>The process consists of these main steps:</p>
+      <ol>
+        <li>Create circuit schematic (using KiCad)</li>
+        <li>Test design on breadboard</li>
+        <li>Create board layout in KiCad</li>
+        <li>Make a jig for double-sided milling</li>
+        <li>Prepare G-code files</li>
+        <li>Mill and drill the PCB</li>
+      </ol>
+
+      <h2>Hardware</h2>
+      <ul>
+        <li>Carbide 3D Nomad 3 CNC machine</li>
+        <li>3/8" HDPE stock for jig material</li>
+        <li>FR1 copper clad blanks (2"×3" double-sided)</li>
+        <li>BitZero2 probe</li>
+        <li>1mm carbide drill bits</li>
+        <li>Fine-tipped carbide scribe for scratch milling</li>
+        <li>M3 rivet nuts for PCB mounting</li>
+      </ul>
+
+      <img src="../images/projects/pcb/jig.jpeg" alt="PCB milling jig" style="width: 100%; border-radius: 8px; margin: var(--space-lg) 0;">
+
+      <h2>Software Tools</h2>
+
+      <h3>KiCad</h3>
+      <p>Open source PCB design software for creating schematics and board layouts.</p>
+
+      <img src="../images/projects/pcb/kicad-schematic.png" alt="KiCad schematic" style="width: 100%; border-radius: 8px; margin: var(--space-lg) 0;">
+
+      <img src="../images/projects/pcb/kicad-board.png" alt="KiCad board layout" style="width: 100%; border-radius: 8px; margin: var(--space-lg) 0;">
+
+      <h3>FlatCam</h3>
+      <p>
+        Converts Gerber and Excellon files to G-code. Version 8.993 Beta recommended for usability. Windows installation most reliable.
+      </p>
+
+      <img src="../images/projects/pcb/flatcam.png" alt="FlatCam interface" style="width: 100%; border-radius: 8px; margin: var(--space-lg) 0;">
+
+      <h3>bCNC</h3>
+      <p>
+        Alternative CNC controller with auto-leveling capabilities. Performs better on Windows/Linux than macOS. Steeper learning curve than Carbide Motion.
+      </p>
+
+      <img src="../images/projects/pcb/bcnc.png" alt="bCNC interface" style="width: 100%; border-radius: 8px; margin: var(--space-lg) 0;">
+
+      <h2>KiCad Board Layout Tips</h2>
+      <ul>
+        <li>Set trace clearance to 0.34mm for tight routing</li>
+        <li>Plan which side will be soldered (design accordingly)</li>
+        <li>Use Edge.Cuts layer for PCB borders</li>
+        <li>Trace power lines first, then signals, then ground fills</li>
+        <li>Create fence traces around mounting holes to prevent bit collisions</li>
+        <li>Use tiny M3 screws/nuts as vias (4mm via size, 1.6mm drill)</li>
+        <li>Select breadboard-compatible components (2.54mm pitch)</li>
+      </ul>
+
+      <h2>FlatCam Parameters for Scratch Milling</h2>
+      <ul>
+        <li>Tool diameter: 0.5mm</li>
+        <li>Cut depth (Z): -0.35mm</li>
+        <li>Travel height: 3mm</li>
+        <li>Feed rate X-Y: 2500mm/min</li>
+        <li>Spindle speed: 0 (passive scratch method)</li>
+      </ul>
+
+      <h2>Key Takeaways</h2>
+      <ol>
+        <li>Home PCB milling is viable but requires mastery of multiple software tools</li>
+        <li>Scratch milling (rather than full isolation routing) produces faster results</li>
+        <li>Precise jig design is critical for double-sided alignment</li>
+        <li>Auto-leveling compensates for uneven copper clad surfaces</li>
+        <li>One-time projects may be better served by commercial PCB manufacturers</li>
+      </ol>
+
+      <h2>Resources</h2>
+      <ul>
+        <li><a href="http://debreuil.com/blog/making-circuit-boards/" target="_blank" rel="noopener">Robin Debreuil's PCB-making guide</a></li>
+        <li><a href="https://docs.kicad.org/" target="_blank" rel="noopener">KiCad manual</a></li>
+        <li><a href="http://flatcam.org/manual/index.html" target="_blank" rel="noopener">FlatCam manual</a></li>
+        <li><a href="https://github.com/vlachoudis/bCNC/wiki" target="_blank" rel="noopener">bCNC wiki</a></li>
+        <li><a href="https://carbide3d.com/nomad/" target="_blank" rel="noopener">Carbide 3D Nomad 3</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <span class="footer__logo">Chris Kohlhardt</span>
+          <p class="footer__tagline">
+            Advocate for forest conservation, climate action, and community support
+            in Truckee and San Francisco.
+          </p>
+        </div>
+
+        <div class="footer__nav">
+          <div class="footer__nav-group">
+            <h4>Pages</h4>
+            <ul>
+              <li><a href="/">Home</a></li>
+              <li><a href="/philanthropy/">Philanthropy</a></li>
+              <li><a href="/projects/">Projects</a></li>
+              <li><a href="/about/">About</a></li>
+            </ul>
+          </div>
+
+          <div class="footer__nav-group">
+            <h4>Connect</h4>
+            <ul>
+              <li><a href="https://www.linkedin.com/in/chriskohlhardt/" target="_blank" rel="noopener">LinkedIn</a></li>
+              <li><a href="https://www.strava.com/athletes/chrisk" target="_blank" rel="noopener">Strava</a></li>
+              <li><a href="https://github.com/KohlhardtC" target="_blank" rel="noopener">GitHub</a></li>
+              <li><a href="https://www.printables.com/@dognaught47_387373" target="_blank" rel="noopener">Printables</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>&copy; <span id="current-year"></span> Chris Kohlhardt. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Navigation Script -->
+  <script>
+    const navToggle = document.querySelector('.nav-toggle');
+    const nav = document.querySelector('.nav');
+
+    navToggle.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('nav--open');
+      navToggle.setAttribute('aria-expanded', isOpen);
+    });
+
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Robots for the Forest - Exploring how robotics can assist with forest management and wildfire prevention.">
+
+  <title>Robots for the Forest | Chris Kohlhardt</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon.png">
+
+  <!-- Google Fonts: Lora -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="../css/style.css">
+
+  <style>
+    .project-card {
+      background: var(--color-white);
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      overflow: hidden;
+      margin-bottom: var(--space-xl);
+    }
+    .project-card__image {
+      width: 100%;
+      display: block;
+    }
+    .project-card__content {
+      padding: var(--space-lg);
+    }
+    .project-card__content h2 {
+      margin-top: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header__inner">
+      <a href="/" class="header__logo">Chris Kohlhardt</a>
+
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+      </button>
+
+      <nav class="nav" id="main-nav">
+        <a href="/" class="nav__link">Home</a>
+        <a href="/philanthropy/" class="nav__link">Philanthropy</a>
+        <a href="/projects/" class="nav__link nav__link--active">Projects</a>
+        <a href="/about/" class="nav__link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="container">
+      <h1>Robots for the Forest</h1>
+      <p class="page-header__subtitle">
+        Exploring how robotics can assist with forest management and wildfire prevention.
+      </p>
+    </div>
+  </section>
+
+  <!-- Introduction -->
+  <section class="section section--white">
+    <div class="container container--narrow">
+      <p>
+        California's wildfire crisis demands new solutions. One approach is to thin out the small diameter material in the forests to reduce catastrophic fire risk. I've been exploring whether robotics could help scale forest thinning operations. After all, is there anything cooler than a robot armed with a chainsaw?
+      </p>
+    </div>
+  </section>
+
+  <!-- Robot Iterations -->
+  <section class="section section--white" style="padding-top: 0;">
+    <div class="container container--narrow">
+
+      <!-- Treespotte 1 -->
+      <div class="project-card">
+        <img src="../images/projects/robots/treespotte-1.jpeg" alt="Treespotte 1 robot" class="project-card__image">
+        <div class="project-card__content">
+          <h2>Treespotte 1</h2>
+          <p>
+            Built on an RC car chassis, this early attempt faced limitations: restricted mounting space, complicated Ackerman steering, and compatibility issues between Intel RealSense cameras and Jetson Nano hardware. I concluded a fresh start was necessary.
+          </p>
+        </div>
+      </div>
+
+      <!-- Treespotte 2 -->
+      <div class="project-card">
+        <img src="../images/projects/robots/treespotte-2.jpeg" alt="Treespotte 2 robot" class="project-card__image">
+        <div class="project-card__content">
+          <h2>Treespotte 2</h2>
+          <p>
+            This version suffered from excessive complexity: three computing systems (Jetson Nano, Latte Panda Alpha, custom Teensy PCB) created networking complications. The robot became too heavy for its differential drive to maneuver effectively. It was overdone.
+          </p>
+        </div>
+      </div>
+
+      <!-- Treespotte 3 -->
+      <div class="project-card">
+        <img src="../images/projects/robots/treespotte-4.jpeg" alt="Treespotte 3 robot" class="project-card__image">
+        <div class="project-card__content">
+          <h2>Treespotte 3</h2>
+          <p>
+            A success with simplified design: Latte Panda compute, Intel T265 tracking camera, Lidar, and RoboClaw motor controller. The robot successfully maps indoor spaces and navigates autonomously. I forked an old ROS1 driver for RoboClaw compatibility with ROS2.
+          </p>
+        </div>
+      </div>
+
+      <!-- Treespotte 4 -->
+      <div class="project-card">
+        <img src="../images/projects/robots/treespotte-3.jpg" alt="Treespotte 4 robot" class="project-card__image">
+        <div class="project-card__content">
+          <h2>Treespotte 4</h2>
+          <p>
+            Current focus targets outdoor autonomous navigation and object recognition (pine cones, trees). Uses ZED 2i stereo depth camera, GPS integration, and Jetson AGX Orin Developer Kit. Chassis completed April 2022 using 3D-printed PLA parts designed in Fusion 360.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Resources -->
+  <section class="section section--white">
+    <div class="container container--narrow">
+      <h2>Resources</h2>
+      <ul>
+        <li><a href="https://github.com/KohlhardtC/treespotte" target="_blank" rel="noopener">Treespotte GitHub Repository</a></li>
+        <li><a href="https://wildfiretaskforce.org/wp-content/uploads/2022/04/californiawildfireandforestresilienceactionplan.pdf" target="_blank" rel="noopener">California Forest Resilience Action Plan</a></li>
+        <li><a href="https://www.blueforest.org/forest-resilience-bond" target="_blank" rel="noopener">Blue Forest Resilience Bond</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <span class="footer__logo">Chris Kohlhardt</span>
+          <p class="footer__tagline">
+            Advocate for forest conservation, climate action, and community support
+            in Truckee and San Francisco.
+          </p>
+        </div>
+
+        <div class="footer__nav">
+          <div class="footer__nav-group">
+            <h4>Pages</h4>
+            <ul>
+              <li><a href="/">Home</a></li>
+              <li><a href="/philanthropy/">Philanthropy</a></li>
+              <li><a href="/projects/">Projects</a></li>
+              <li><a href="/about/">About</a></li>
+            </ul>
+          </div>
+
+          <div class="footer__nav-group">
+            <h4>Connect</h4>
+            <ul>
+              <li><a href="https://www.linkedin.com/in/chriskohlhardt/" target="_blank" rel="noopener">LinkedIn</a></li>
+              <li><a href="https://www.strava.com/athletes/chrisk" target="_blank" rel="noopener">Strava</a></li>
+              <li><a href="https://github.com/KohlhardtC" target="_blank" rel="noopener">GitHub</a></li>
+              <li><a href="https://www.printables.com/@dognaught47_387373" target="_blank" rel="noopener">Printables</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>&copy; <span id="current-year"></span> Chris Kohlhardt. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Navigation Script -->
+  <script>
+    const navToggle = document.querySelector('.nav-toggle');
+    const nav = document.querySelector('.nav');
+
+    navToggle.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('nav--open');
+      navToggle.setAttribute('aria-expanded', isOpen);
+    });
+
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Name in Lights - Custom RGB LED signs built as gifts for my nieces.">
+
+  <title>Name in Lights | Chris Kohlhardt</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon.png">
+
+  <!-- Google Fonts: Lora -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header__inner">
+      <a href="/" class="header__logo">Chris Kohlhardt</a>
+
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+      </button>
+
+      <nav class="nav" id="main-nav">
+        <a href="/" class="nav__link">Home</a>
+        <a href="/philanthropy/" class="nav__link">Philanthropy</a>
+        <a href="/projects/" class="nav__link nav__link--active">Projects</a>
+        <a href="/about/" class="nav__link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="container">
+      <h1>Name in Lights</h1>
+      <p class="page-header__subtitle">
+        Custom RGB LED signs built as gifts for my nieces.
+      </p>
+    </div>
+  </section>
+
+  <!-- Hero Image -->
+  <section class="section section--white" style="padding-top: 0;">
+    <div class="container">
+      <img src="../images/projects/name-in-lights/signs-both.jpeg" alt="LED name signs for Lucille and Audra" style="width: 100%; border-radius: 8px; margin-bottom: var(--space-lg);">
+    </div>
+  </section>
+
+  <!-- Content -->
+  <section class="section section--white" style="padding-top: 0;">
+    <div class="container container--narrow">
+      <p>
+        I built these RGB LED signs for my nieces as my first commercially produced PCB with SMT (surface-mount) components. The signs feature rechargeable batteries, USB-C charging, and 5 different animations.
+      </p>
+
+      <p>
+        Each sign includes color selection, animation speed, and brightness controls. The electronics are powered by a Teensy 4.0 microcontroller running C code with the FastLED library.
+      </p>
+
+      <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-md); margin: var(--space-lg) 0;">
+        <img src="../images/projects/name-in-lights/sign-lucille.jpeg" alt="Lucille LED sign" style="width: 100%; border-radius: 8px;">
+        <img src="../images/projects/name-in-lights/sign-audra.jpeg" alt="Audra LED sign" style="width: 100%; border-radius: 8px;">
+      </div>
+
+      <h2>Technical Details</h2>
+      <ul>
+        <li><strong>Design tools:</strong> Fusion 360 (PCB and 3D case modeling)</li>
+        <li><strong>Manufacturing:</strong> Hot plate soldering with low-temperature solder paste for SMT</li>
+        <li><strong>Case material:</strong> 3D-printed PETG</li>
+        <li><strong>Microcontroller:</strong> Teensy 4.0</li>
+        <li><strong>LED library:</strong> FastLED</li>
+      </ul>
+
+      <h2>PCB Design</h2>
+      <img src="../images/projects/name-in-lights/pcb-design.jpg" alt="PCB design in Fusion 360" style="width: 100%; border-radius: 8px; margin: var(--space-lg) 0;">
+
+      <h2>Case Design</h2>
+      <img src="../images/projects/name-in-lights/case-design.png" alt="3D printed case design" style="width: 100%; border-radius: 8px; margin: var(--space-lg) 0;">
+
+      <h2>Resources</h2>
+      <ul>
+        <li><a href="https://github.com/KohlhardtC/nameinlights" target="_blank" rel="noopener">Name in Lights GitHub Repository</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <span class="footer__logo">Chris Kohlhardt</span>
+          <p class="footer__tagline">
+            Advocate for forest conservation, climate action, and community support
+            in Truckee and San Francisco.
+          </p>
+        </div>
+
+        <div class="footer__nav">
+          <div class="footer__nav-group">
+            <h4>Pages</h4>
+            <ul>
+              <li><a href="/">Home</a></li>
+              <li><a href="/philanthropy/">Philanthropy</a></li>
+              <li><a href="/projects/">Projects</a></li>
+              <li><a href="/about/">About</a></li>
+            </ul>
+          </div>
+
+          <div class="footer__nav-group">
+            <h4>Connect</h4>
+            <ul>
+              <li><a href="https://www.linkedin.com/in/chriskohlhardt/" target="_blank" rel="noopener">LinkedIn</a></li>
+              <li><a href="https://www.strava.com/athletes/chrisk" target="_blank" rel="noopener">Strava</a></li>
+              <li><a href="https://github.com/KohlhardtC" target="_blank" rel="noopener">GitHub</a></li>
+              <li><a href="https://www.printables.com/@dognaught47_387373" target="_blank" rel="noopener">Printables</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>&copy; <span id="current-year"></span> Chris Kohlhardt. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Navigation Script -->
+  <script>
+    const navToggle = document.querySelector('.nav-toggle');
+    const nav = document.querySelector('.nav');
+
+    navToggle.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('nav--open');
+      navToggle.setAttribute('aria-expanded', isOpen);
+    });
+
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>

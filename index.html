@@ -8,9 +8,7 @@
   <title>Chris Kohlhardt | Forest, Climate, Community</title>
 
   <!-- Favicon -->
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
-  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
 
   <!-- Google Fonts: Lora -->
@@ -60,17 +58,11 @@
   <!-- Three Pillars Section -->
   <section class="section section--white">
     <div class="container">
-      <div class="section-header">
-        <h2>Areas of Focus</h2>
-        <p>Directing resources toward the causes and innovations that matter most.</p>
-      </div>
-
-      <div class="card-grid">
+      <div class="card-grid card-grid--centered">
         <!-- Philanthropy Card -->
         <article class="card">
           <div class="card__image">
-            <!-- Placeholder for forest/nature image -->
-            <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #2D5A3D 0%, #4A6B8A 100%);"></div>
+            <img src="images/wildfire-aerial.jpg" alt="Aerial view of wildfire">
           </div>
           <div class="card__content">
             <h3 class="card__title">Philanthropy</h3>
@@ -82,27 +74,10 @@
           </div>
         </article>
 
-        <!-- Impact Investing Card -->
-        <article class="card">
-          <div class="card__image">
-            <!-- Placeholder for climate/energy image -->
-            <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #4A6B8A 0%, #5C4A3D 100%);"></div>
-          </div>
-          <div class="card__content">
-            <h3 class="card__title">Impact Investing</h3>
-            <p class="card__text">
-              Investing in companies developing solutions to eliminate CO2 emissions
-              and accelerate the transition to clean energy.
-            </p>
-            <a href="/philanthropy/#investing" class="card__link">Learn More</a>
-          </div>
-        </article>
-
         <!-- Projects Card -->
         <article class="card">
           <div class="card__image">
-            <!-- Placeholder for maker/electronics image -->
-            <div style="width: 100%; height: 100%; background: linear-gradient(135deg, #5C4A3D 0%, #2D5A3D 100%);"></div>
+            <img src="images/projects/robots-forest.jpg" alt="Treespotte robot project">
           </div>
           <div class="card__content">
             <h3 class="card__title">Engineering Projects</h3>
@@ -114,21 +89,6 @@
           </div>
         </article>
       </div>
-    </div>
-  </section>
-
-  <!-- Brief About Section -->
-  <section class="section section--cream">
-    <div class="container container--narrow text-center">
-      <h2>A Bit About Me</h2>
-      <p class="text-earth">
-        I'm a former software entrepreneur who co-founded and sold Gliffy. These days,
-        I split my time between San Francisco and Truckee, California, focusing on
-        philanthropy, impact investing, and the occasional engineering project.
-        When I'm not working on these pursuits, you'll find me mountain biking
-        through the Sierra Nevada.
-      </p>
-      <a href="/about/" class="btn btn--secondary mt-lg">Read Full Bio</a>
     </div>
   </section>
 
@@ -160,14 +120,15 @@
             <ul>
               <li><a href="https://www.linkedin.com/in/chriskohlhardt/" target="_blank" rel="noopener">LinkedIn</a></li>
               <li><a href="https://www.strava.com/athletes/chrisk" target="_blank" rel="noopener">Strava</a></li>
-              <li><a href="mailto:chrisk@vidog.com">Email</a></li>
+              <li><a href="https://github.com/KohlhardtC" target="_blank" rel="noopener">GitHub</a></li>
+              <li><a href="https://www.printables.com/@dognaught47_387373" target="_blank" rel="noopener">Printables</a></li>
             </ul>
           </div>
         </div>
       </div>
 
       <div class="footer__bottom">
-        <p>&copy; 2025 Chris Kohlhardt. All rights reserved.</p>
+        <p>&copy; <span id="current-year"></span> Chris Kohlhardt. All rights reserved.</p>
       </div>
     </div>
   </footer>
@@ -181,6 +142,8 @@
       const isOpen = nav.classList.toggle('nav--open');
       navToggle.setAttribute('aria-expanded', isOpen);
     });
+
+    document.getElementById('current-year').textContent = new Date().getFullYear();
   </script>
 
 </body>

@@ -8,9 +8,7 @@
   <title>About | Chris Kohlhardt</title>
 
   <!-- Favicon -->
-  <link rel="icon" type="image/x-icon" href="../favicon.ico">
-  <link rel="icon" type="image/png" sizes="32x32" href="../images/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="../images/favicon-16x16.png">
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon.png">
 
   <!-- Google Fonts: Lora -->
@@ -85,8 +83,7 @@
           </p>
 
           <div class="contact-links">
-            <a href="mailto:chrisk@vidog.com" class="btn btn--primary">Email Me</a>
-            <a href="https://www.linkedin.com/in/chriskohlhardt/" target="_blank" rel="noopener" class="btn btn--secondary">LinkedIn</a>
+            <a href="https://www.linkedin.com/in/chriskohlhardt/" target="_blank" rel="noopener" class="btn btn--primary">LinkedIn</a>
           </div>
         </div>
       </div>
@@ -121,14 +118,15 @@
             <ul>
               <li><a href="https://www.linkedin.com/in/chriskohlhardt/" target="_blank" rel="noopener">LinkedIn</a></li>
               <li><a href="https://www.strava.com/athletes/chrisk" target="_blank" rel="noopener">Strava</a></li>
-              <li><a href="mailto:chrisk@vidog.com">Email</a></li>
+              <li><a href="https://github.com/KohlhardtC" target="_blank" rel="noopener">GitHub</a></li>
+              <li><a href="https://www.printables.com/@dognaught47_387373" target="_blank" rel="noopener">Printables</a></li>
             </ul>
           </div>
         </div>
       </div>
 
       <div class="footer__bottom">
-        <p>&copy; 2025 Chris Kohlhardt. All rights reserved.</p>
+        <p>&copy; <span id="current-year"></span> Chris Kohlhardt. All rights reserved.</p>
       </div>
     </div>
   </footer>
@@ -142,6 +140,8 @@
       const isOpen = nav.classList.toggle('nav--open');
       navToggle.setAttribute('aria-expanded', isOpen);
     });
+
+    document.getElementById('current-year').textContent = new Date().getFullYear();
   </script>
 
 </body>
