@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Pico Flashlight - A programmable RGBW flashlight built around the RP2040.">
+  <meta name="description" content="Pico Flashlight - A programmable, fully 3D-printed RGBW flashlight built around the RP2040 and an 18650 battery.">
 
   <title>Pico Flashlight | Chris Kohlhardt</title>
 
@@ -46,7 +46,7 @@
     <div class="container">
       <h1>Pico Flashlight</h1>
       <p class="page-header__subtitle">
-        A programmable RGBW flashlight built around the RP2040.
+        A programmable, fully 3D-printed RGBW flashlight built around the RP2040 and a single 18650 battery.
       </p>
     </div>
   </section>
@@ -64,18 +64,36 @@
   <section class="section section--white" style="padding-top: 0;">
     <div class="container container--narrow">
       <p>
-        I built this flashlight to experiment with the Raspberry Pi Pico's RP2040 microcontroller and addressable RGBW LEDs.
+        The idea behind this project was a programmable flashlight with a fully 3D-printed case, built around a single 18650 Li-ion battery. It was my first project where I designed a PCB with the microcontroller soldered directly to the board.
       </p>
 
       <p>
-        The light uses eight addressable RGBW LEDs driven through the PicoLED library, which runs effects such as marquee, stars, comet, bounce and particles alongside solid colors, gradients and rainbows.
+        I modeled the case in Fusion 360 and 3D printed it. The light runs on an RP2040 driving eight addressable RGBW LEDs through the PicoLED library, so it can show solid colors, gradients, rainbows and animated effects like comets and sparkles.
       </p>
 
       <h2>Technical Details</h2>
       <ul>
-        <li><strong>Microcontroller:</strong> Raspberry Pi Pico (RP2040)</li>
+        <li><strong>Microcontroller:</strong> RP2040, soldered directly to a custom PCB</li>
         <li><strong>LEDs:</strong> 8 addressable RGBW LEDs (WS2812B protocol)</li>
+        <li><strong>Power:</strong> Single 18650 Li-ion battery</li>
+        <li><strong>Design tools:</strong> Fusion 360 (case modeling)</li>
+        <li><strong>Case material:</strong> 3D printed</li>
         <li><strong>Firmware:</strong> C++ with the Pico SDK and the PicoLED library</li>
+      </ul>
+
+      <h2>Lessons Learned</h2>
+      <p>
+        The flashlight worked, but the JST connectors inside turned out to be fragile when assembling and disassembling the case. The project was a great learning tool, but I wasn't satisfied with how fragile the final product was.
+      </p>
+
+      <h2>What's Next</h2>
+      <p>
+        For the next version, I want to try:
+      </p>
+      <ul>
+        <li>A tool-less design that can be assembled and disassembled by hand</li>
+        <li>No fragile internal connectors</li>
+        <li>A lens that can focus the light beam</li>
       </ul>
 
       <h2>Resources</h2>
