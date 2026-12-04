@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Automated Shade - A light-sensing controller that raises and lowers a roman shade on its own.">
+
+  <title>Automated Shade | Chris Kohlhardt</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon.png">
+
+  <!-- Google Fonts: Lora -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header__inner">
+      <a href="/" class="header__logo">Chris Kohlhardt</a>
+
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+      </button>
+
+      <nav class="nav" id="main-nav">
+        <a href="/" class="nav__link">Home</a>
+        <a href="/philanthropy/" class="nav__link">Philanthropy</a>
+        <a href="/projects/" class="nav__link nav__link--active">Projects</a>
+        <a href="/about/" class="nav__link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="container">
+      <h1>Automated Shade</h1>
+      <p class="page-header__subtitle">
+        A light-sensing controller that raises and lowers a roman shade on its own.
+      </p>
+    </div>
+  </section>
+
+  <!-- Hero Image -->
+  <section class="section section--white" style="padding-top: 0;">
+    <div class="container">
+      <img src="../images/projects/automated-shade/hero.jpg" alt="Automated roman shade" style="width: 100%; border-radius: 8px; margin-bottom: var(--space-lg);">
+    </div>
+  </section>
+
+  <!-- Content -->
+  <section class="section section--white" style="padding-top: 0;">
+    <div class="container container--narrow">
+      <p>
+        I built this controller to automate a roman shade. A photodiode watches the light level: when it gets bright the shade closes, and when it gets dark it opens again, with a 60-second cooldown between moves so it doesn't hunt back and forth.
+      </p>
+
+      <p>
+        A NEMA 17 stepper turns the shade through a self-locking 31:1 worm gearbox, so the shade holds its position with the motor off. Two buttons and a small OLED let me move the shade by hand, set the light thresholds and set the travel limits, all of which are saved to EEPROM.
+      </p>
+
+      <h2>Technical Details</h2>
+      <ul>
+        <li><strong>Microcontroller:</strong> Teensy 4.0</li>
+        <li><strong>Motor:</strong> NEMA 17 stepper with a 31:1 self-locking worm gear reducer</li>
+        <li><strong>Driver:</strong> BigTreeTech TMC2209, configured over UART</li>
+        <li><strong>Sensing:</strong> Photodiode for automatic open and close</li>
+        <li><strong>Interface:</strong> SSD1306 128x32 OLED and two buttons</li>
+        <li><strong>Power:</strong> 24 V supply with a 5 V buck converter for the Teensy</li>
+        <li><strong>Firmware:</strong> C++ with PlatformIO</li>
+      </ul>
+
+      <h2>Resources</h2>
+      <ul>
+        <li><a href="https://github.com/KohlhardtC/ShadiusMaximus" target="_blank" rel="noopener">Automated Shade GitHub Repository</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <span class="footer__logo">Chris Kohlhardt</span>
+          <p class="footer__tagline">
+            Advocate for forest conservation, climate action, and community support
+            in Truckee and San Francisco.
+          </p>
+        </div>
+
+        <div class="footer__nav">
+          <div class="footer__nav-group">
+            <h4>Pages</h4>
+            <ul>
+              <li><a href="/">Home</a></li>
+              <li><a href="/philanthropy/">Philanthropy</a></li>
+              <li><a href="/projects/">Projects</a></li>
+              <li><a href="/about/">About</a></li>
+            </ul>
+          </div>
+
+          <div class="footer__nav-group">
+            <h4>Connect</h4>
+            <ul>
+              <li><a href="https://www.linkedin.com/in/chriskohlhardt/" target="_blank" rel="noopener">LinkedIn</a></li>
+              <li><a href="https://www.strava.com/athletes/chrisk" target="_blank" rel="noopener">Strava</a></li>
+              <li><a href="https://github.com/KohlhardtC" target="_blank" rel="noopener">GitHub</a></li>
+              <li><a href="https://www.printables.com/@dognaught47_387373" target="_blank" rel="noopener">Printables</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>&copy; <span id="current-year"></span> Chris Kohlhardt. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Navigation Script -->
+  <script>
+    const navToggle = document.querySelector('.nav-toggle');
+    const nav = document.querySelector('.nav');
+
+    navToggle.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('nav--open');
+      navToggle.setAttribute('aria-expanded', isOpen);
+    });
+
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
