@@ -68,18 +68,28 @@
       </p>
 
       <p>
-        I modeled the case in Fusion 360 and 3D printed it. The light runs on an RP2040 driving eight addressable RGBW LEDs through the PicoLED library, so it can show solid colors, gradients, rainbows and animated effects like comets and sparkles.
+        I modeled the case in Fusion 360 and 3D printed it. The light runs on an RP2040 driving a ring of addressable RGBW LEDs through the PicoLED library, so it can show solid colors, gradients, rainbows and animated effects like comets and sparkles.
       </p>
+
+      <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-md); margin: var(--space-lg) 0;">
+        <img src="../images/projects/pico-flashlight/flashlight-front.jpg" alt="Pico Flashlight with the LED ring visible in the 3D-printed head" style="width: 100%; border-radius: 8px;">
+        <img src="../images/projects/pico-flashlight/flashlight-back.jpg" alt="Pico Flashlight standing on its head, showing the USB-C port and side buttons" style="width: 100%; border-radius: 8px;">
+      </div>
 
       <h2>Technical Details</h2>
       <ul>
         <li><strong>Microcontroller:</strong> RP2040, soldered directly to a custom PCB</li>
-        <li><strong>LEDs:</strong> 8 addressable RGBW LEDs (WS2812B protocol)</li>
+        <li><strong>LEDs:</strong> Ring of addressable RGBW LEDs (WS2812B protocol) on its own PCB</li>
+        <li><strong>Controls:</strong> Three buttons and a switch on the side of the case</li>
+        <li><strong>Connector:</strong> USB-C on the main PCB</li>
         <li><strong>Power:</strong> Single 18650 Li-ion battery</li>
         <li><strong>Design tools:</strong> Fusion 360 (case modeling)</li>
         <li><strong>Case material:</strong> 3D printed</li>
         <li><strong>Firmware:</strong> C++ with the Pico SDK and the PicoLED library</li>
       </ul>
+
+      <h2>PCB Design</h2>
+      <img src="../images/projects/pico-flashlight/pcb-and-led-ring.jpg" alt="Main RP2040 PCB with USB-C and JST connectors next to the LED ring board" style="width: 100%; border-radius: 8px; margin: var(--space-lg) 0;">
 
       <h2>Lessons Learned</h2>
       <p>
