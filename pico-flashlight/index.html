@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pico Flashlight - A programmable, fully 3D-printed RGBW flashlight built around the RP2040 and an 18650 battery.">
+
+  <title>Pico Flashlight | Chris Kohlhardt</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon.png">
+
+  <!-- Google Fonts: Lora -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header__inner">
+      <a href="/" class="header__logo">Chris Kohlhardt</a>
+
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+      </button>
+
+      <nav class="nav" id="main-nav">
+        <a href="/" class="nav__link">Home</a>
+        <a href="/philanthropy/" class="nav__link">Philanthropy</a>
+        <a href="/projects/" class="nav__link nav__link--active">Projects</a>
+        <a href="/about/" class="nav__link">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="container">
+      <h1>Pico Flashlight</h1>
+      <p class="page-header__subtitle">
+        A programmable, fully 3D-printed RGBW flashlight built around the RP2040 and a single 18650 battery.
+      </p>
+    </div>
+  </section>
+
+  <!-- Hero Image -->
+  <section class="section section--white" style="padding-top: 0;">
+    <div class="container">
+      <img src="../images/projects/pico-flashlight/pcb-and-led-ring.jpg" alt="Main RP2040 PCB with USB-C and JST connectors next to the LED ring board" style="width: 100%; border-radius: 8px; margin-bottom: var(--space-lg);">
+    </div>
+  </section>
+
+  <!-- Content -->
+  <section class="section section--white" style="padding-top: 0;">
+    <div class="container container--narrow">
+      <p>
+        The idea behind this project was a programmable flashlight with a fully 3D-printed case, built around a single 18650 Li-ion battery. It was my first project where I designed a PCB with the microcontroller soldered directly to the board.
+      </p>
+
+      <p>
+        I modeled the case in Fusion 360 and 3D printed it. The light runs on an RP2040 driving a ring of addressable RGBW LEDs through the PicoLED library, so it can show solid colors, gradients, rainbows and animated effects like comets and sparkles.
+      </p>
+
+      <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-md); margin: var(--space-lg) 0;">
+        <img src="../images/projects/pico-flashlight/flashlight-front.jpg" alt="Pico Flashlight with the LED ring visible in the 3D-printed head" style="width: 100%; border-radius: 8px;">
+        <img src="../images/projects/pico-flashlight/flashlight-back.jpg" alt="Pico Flashlight standing on its head, showing the USB-C port and side buttons" style="width: 100%; border-radius: 8px;">
+      </div>
+
+      <h2>Technical Details</h2>
+      <ul>
+        <li><strong>Microcontroller:</strong> RP2040, soldered directly to a custom PCB</li>
+        <li><strong>LEDs:</strong> Ring of addressable RGBW LEDs (WS2812B protocol) on its own PCB</li>
+        <li><strong>Controls:</strong> Three programmable buttons</li>
+        <li><strong>Connector:</strong> USB-C on the main PCB</li>
+        <li><strong>Power:</strong> Single 18650 Li-ion battery</li>
+        <li><strong>Design tools:</strong> KiCad (PCB design) and Fusion 360 (case modeling)</li>
+        <li><strong>Case material:</strong> 3D-printed PLA</li>
+        <li><strong>Firmware:</strong> C++ with the Pico SDK and the PicoLED library</li>
+      </ul>
+
+      <h2>Demo Video</h2>
+      <div style="position: relative; width: 100%; padding-top: 56.25%; margin: var(--space-lg) 0;">
+        <iframe src="https://www.youtube-nocookie.com/embed/198008NPMdE" title="Pico Flashlight V1 demo" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; border-radius: 8px;" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      </div>
+
+      <h2>Lessons Learned</h2>
+      <p>
+        The flashlight worked, but the JST connectors inside turned out to be fragile when assembling and disassembling the case. The project was a great learning tool, but I wasn't satisfied with how fragile the final product was.
+      </p>
+
+      <h2>What's Next</h2>
+      <p>
+        For the next version, I want to try:
+      </p>
+      <ul>
+        <li>A tool-less design that can be assembled and disassembled by hand</li>
+        <li>No fragile internal connectors</li>
+        <li>A lens that can focus the light beam</li>
+      </ul>
+
+      <h2>Resources</h2>
+      <ul>
+        <li><a href="https://youtu.be/198008NPMdE" target="_blank" rel="noopener">Pico Flashlight V1 Demo on YouTube</a></li>
+        <li><a href="https://github.com/KohlhardtC/PicoFlashlightV1" target="_blank" rel="noopener">Pico Flashlight GitHub Repository</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <span class="footer__logo">Chris Kohlhardt</span>
+          <p class="footer__tagline">
+            Advocate for forest conservation, climate action, and community support
+            in Truckee and San Francisco.
+          </p>
+        </div>
+
+        <div class="footer__nav">
+          <div class="footer__nav-group">
+            <h4>Pages</h4>
+            <ul>
+              <li><a href="/">Home</a></li>
+              <li><a href="/philanthropy/">Philanthropy</a></li>
+              <li><a href="/projects/">Projects</a></li>
+              <li><a href="/about/">About</a></li>
+            </ul>
+          </div>
+
+          <div class="footer__nav-group">
+            <h4>Connect</h4>
+            <ul>
+              <li><a href="https://www.linkedin.com/in/chriskohlhardt/" target="_blank" rel="noopener">LinkedIn</a></li>
+              <li><a href="https://www.strava.com/athletes/chrisk" target="_blank" rel="noopener">Strava</a></li>
+              <li><a href="https://github.com/KohlhardtC" target="_blank" rel="noopener">GitHub</a></li>
+              <li><a href="https://www.printables.com/@dognaught47_387373" target="_blank" rel="noopener">Printables</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>&copy; <span id="current-year"></span> Chris Kohlhardt. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Navigation Script -->
+  <script>
+    const navToggle = document.querySelector('.nav-toggle');
+    const nav = document.querySelector('.nav');
+
+    navToggle.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('nav--open');
+      navToggle.setAttribute('aria-expanded', isOpen);
+    });
+
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
