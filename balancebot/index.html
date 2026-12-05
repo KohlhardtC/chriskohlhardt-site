@@ -62,21 +62,47 @@
   <section class="section section--white" style="padding-top: 0;">
     <div class="container container--narrow">
       <p>
-        [DRAFT: why I built it and how it works.]
+        I started BalanceBot because AI tools have gotten good enough that I knew I could be more ambitious. In truth it isn't really a robot so much as a remote-controlled, robot-like vehicle. This is phase one, focused on the balancing mechanics and on connecting a wide range of devices.
+      </p>
+
+      <p>
+        It balances on two wheels driven by stepper motors, with a carbon fiber mast joining the 3D-printed base to the head that carries the electronics. I drive it from a web page that the robot serves over WiFi. The OLED is there for fun: an animated eye that looks around and blinks.
       </p>
 
       <h2>Electronics</h2>
       <img src="../images/projects/balancebot/electronics.jpg" alt="BalanceBot electronics: custom PCB with IMU, two stepper drivers and a round-eye OLED display in a 3D-printed frame" style="width: 100%; border-radius: 8px; margin: var(--space-lg) 0;">
 
+      <p>
+        My design philosophy for the PCB was to use pre-made components as much as possible to cut down on design time. An ESP32 in Adafruit's Feather format carries an IMU in the FeatherWing format, and because FeatherWings stack, I can add boards later if I want more features.
+      </p>
+
+      <h2>Battery Pack</h2>
+      <p>
+        Power comes from a custom Li-ion pack of four 21700 cells that I'm particularly proud of. It's relatively easy to assemble, and it doesn't solder leads directly to the cells, which is a little risky and ruins the cells for other uses.
+      </p>
+
+      <h2>Vibe Coding It Twice</h2>
+      <p>
+        The firmware was fully vibe-coded, and I learned a lot about that too. I actually built it twice. The first attempt ended up with excessive cruft and was hard to debug, so I designed a new vibe-coding toolkit with best practices, careful reviews and specific steps to remove unused code. The first firmware was about 5,000 lines; the rewrite is about 2,900.
+      </p>
+
       <h2>Technical Details</h2>
       <ul>
+        <li><strong>Microcontroller:</strong> ESP32-S3 Feather</li>
         <li><strong>Motion sensing:</strong> Adafruit LSM6DSOX + LIS3MDL 9-DoF IMU FeatherWing</li>
-        <li><strong>Motor drivers:</strong> Two stepper driver modules [DRAFT: model?]</li>
-        <li><strong>Display:</strong> 1.5" 128x128 RGB OLED (SSD1351) showing an animated eye</li>
-        <li><strong>Electronics:</strong> Custom PCB [DRAFT: designed in KiCad?]</li>
-        <li><strong>Power:</strong> Battery via XT60 connector [DRAFT: battery type?]</li>
-        <li><strong>Frame:</strong> 3D-printed head and two-wheeled base joined by a carbon fiber mast [DRAFT: material?]</li>
+        <li><strong>Motors:</strong> Two stepper motors with TMC2209 drivers</li>
+        <li><strong>Balancing:</strong> Two cascaded PID loops at 200 Hz, a speed loop setting the target tilt and a tilt loop driving the wheels</li>
+        <li><strong>Control:</strong> Web page served by the robot over WiFi, with live tuning</li>
+        <li><strong>Display:</strong> 1.5" 128x128 RGB OLED (SSD1351) with an animated eye</li>
+        <li><strong>Power:</strong> Custom 4 x 21700 Li-ion pack, XT60 connector</li>
+        <li><strong>Structure:</strong> 3D-printed base and head on a carbon fiber mast</li>
+        <li><strong>Firmware:</strong> C++ on PlatformIO, about 2,900 lines</li>
       </ul>
+
+      <h2>Lessons Learned</h2>
+      <p>
+        I really don't like soldering surface-mount components with tiny features. Next time I'll have my boards fully assembled by a third party.
+      </p>
 
       <h2>Demo Video</h2>
       <div style="position: relative; width: 100%; max-width: 360px; aspect-ratio: 9 / 16; margin: var(--space-lg) auto;">
@@ -86,7 +112,6 @@
       <h2>Resources</h2>
       <ul>
         <li><a href="https://youtube.com/shorts/uYDUnxY0nnE" target="_blank" rel="noopener">BalanceBot Demo on YouTube</a></li>
-        <li>[DRAFT: GitHub / Printables links]</li>
       </ul>
     </div>
   </section>
